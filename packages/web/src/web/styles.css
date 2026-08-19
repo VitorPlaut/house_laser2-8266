@@ -1,0 +1,285 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  /* Tema claro. Os nomes "ink" (fundo) e "cream" (texto) foram mantidos
+     para não quebrar as classes já usadas nas páginas. */
+  --color-ink: #faf7f1;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #f1ebe0;
+  --color-gold: #b0801f;
+  --color-gold-soft: #d7ab4d;
+  --color-gold-deep: #8a6215;
+  --color-cream: #221f1a;
+  --color-muted: #7d7568;
+  --font-display: "Marcellus", ui-serif, Georgia, serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 18px;
+}
+
+:root {
+  --line: rgba(34, 31, 26, 0.1);
+  --line-strong: rgba(176, 128, 31, 0.42);
+  --shadow-soft: 0 18px 44px -28px rgba(52, 42, 22, 0.5);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+::selection {
+  background: rgba(176, 128, 31, 0.24);
+  color: var(--color-cream);
+}
+
+/* ---------- textures ---------- */
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glow {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(176, 128, 31, 0.13) 0%, rgba(176, 128, 31, 0) 68%);
+  filter: blur(6px);
+}
+
+.gold-text {
+  background: linear-gradient(160deg, #c9942c 4%, #a97718 52%, #7f570f 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.7rem;
+  border-radius: 999px;
+  transition: all 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-gold {
+  background: linear-gradient(150deg, #c69634, #ab7c1d 52%, #8a6215);
+  color: #fffdf7;
+  box-shadow: 0 10px 30px -12px rgba(138, 98, 21, 0.62);
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -14px rgba(138, 98, 21, 0.7);
+}
+.btn-gold:disabled {
+  opacity: 0.55;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  border: 1px solid rgba(176, 128, 31, 0.5);
+  color: var(--color-gold-deep);
+  background: rgba(255, 255, 255, 0.6);
+}
+.btn-outline:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-deep);
+  background: rgba(176, 128, 31, 0.1);
+}
+.btn-outline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-wa {
+  background: linear-gradient(150deg, #2fd867, #1faa4f 60%, #14833c);
+  color: #ffffff;
+  box-shadow: 0 12px 30px -14px rgba(31, 170, 79, 0.75);
+}
+.btn-wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -14px rgba(31, 170, 79, 0.8);
+}
+.btn-wa:disabled {
+  opacity: 0.55;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  padding: 0.65rem 1.15rem;
+  font-size: 0.6875rem;
+}
+
+/* ---------- surfaces ---------- */
+.card {
+  background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+/* fundo neutro para as fotos de produto (PNG com fundo transparente) */
+.product-surface {
+  background: radial-gradient(circle at 50% 34%, #ffffff 0%, #f0e9dd 78%);
+}
+
+.field {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(34, 31, 26, 0.14);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--color-cream);
+  transition: border-color 200ms, box-shadow 200ms;
+}
+.field::placeholder {
+  color: #a79d8e;
+}
+.field:focus {
+  outline: none;
+  border-color: rgba(176, 128, 31, 0.6);
+  box-shadow: 0 0 0 3px rgba(176, 128, 31, 0.14);
+}
+.btn-desktop-only {
+  display: none;
+}
+@media (min-width: 768px) {
+  .btn-desktop-only {
+    display: inline-flex;
+  }
+}
+.field-search {
+  padding-left: 2.6rem;
+}
+.field-search.has-clear {
+  padding-right: 2.6rem;
+}
+.field-label {
+  display: block;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 0.45rem;
+}
+
+/* ---------- reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- marquee ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+.wa-pulse {
+  animation: pulse-ring 2.6s infinite;
+}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ebe0;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6c9b0;
+  border-radius: 9px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-deep);
+}
